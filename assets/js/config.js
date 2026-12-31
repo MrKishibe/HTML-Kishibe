@@ -1,16 +1,20 @@
 /**
- * Configuración de Kishibe Store
- * Cambia la tasa aquí y se aplicará en toda la tienda.
+ * Configuracion de Kishibe Store
+ * Cambia la tasa aqui y se aplicara en toda la tienda.
  */
 window.KISHIBE_CFG = Object.assign(window.KISHIBE_CFG || {}, {
   // Tasa de cambio: Bs por 1 USD
-  tasa: 1250,
+  tasa: 1180,
 
-  // WhatsApp (solo número, con código de país)
-  whatsapp: "584264519849"
+  // WhatsApp (solo numero, con codigo de pais)
+  whatsapp: "584264519849",
+
+  // Comision (recargas digitales)
+  comPct: 10,
+  comFija: 0.5
 });
 
-// Aplica la tasa en elementos visibles (badges/textos/precios) en cualquier página.
+// Aplica la tasa y la comision en elementos visibles en cualquier pagina.
 (function () {
   function formatBs(n) {
     return Number(n).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -32,6 +36,18 @@ window.KISHIBE_CFG = Object.assign(window.KISHIBE_CFG || {}, {
     document.querySelectorAll('.ks-rate-badge').forEach(function (el) { el.setAttribute('title', text); });
     document.querySelectorAll('[data-tasa-text]').forEach(function (el) { el.textContent = text; });
 
+    // Etiquetas de comision en catalogo/carrito
+    var comPct = Number((window.KISHIBE_CFG && window.KISHIBE_CFG.comPct) || 0);
+    var comFija = Number((window.KISHIBE_CFG && window.KISHIBE_CFG.comFija) || 0);
+    var comText = 'Comision ' + comPct + '% + $' + comFija.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    document.querySelectorAll('[data-commission-label]').forEach(function (el) { el.textContent = comText; });
+    document.querySelectorAll('.svc-sum-row span, .svc-sum-mini span').forEach(function (el) {
+      var t = (el.textContent || '');
+      if (t.match(/Comisi[oó]n\s*\(/i)) {
+        el.textContent = t.replace(/Comisi[oó]n\s*\([^\)]*\)/i, comText);
+      }
+    });
+
     // Etiquetas de resumen (Steam/Zinli)
     document.querySelectorAll('.svc-sum-row.bs span:first-child, .svc-sum-row.bs .label').forEach(function (el) {
       if ((el.textContent || '').toLowerCase().includes('tasa')) {
@@ -50,14 +66,12 @@ window.KISHIBE_CFG = Object.assign(window.KISHIBE_CFG || {}, {
       el.innerHTML = 'Desde Bs ' + formatBs(usd * tasa) + ' <small>$' + usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</small>';
     });
 
-    // "Más pedidos" (popular-price). Si no hay data-usd, intenta extraerlo del texto DESDE Bs ...
+    // "Mas pedidos" (popular-price)
     document.querySelectorAll('.popular-price').forEach(function (el) {
       var usdAttr = el.getAttribute('data-usd');
       if (usdAttr) {
         el.textContent = 'DESDE Bs ' + formatBs(Number(usdAttr) * tasa);
-        return;
       }
-      // fallback: no-op (se deja como está)
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyRate);
