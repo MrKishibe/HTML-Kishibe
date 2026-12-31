@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" type="image/png" href="assets/img/Logos/solo-K.png?v=1798567791">
+    <link rel="apple-touch-icon" href="assets/img/Logos/solo-K.png?v=1798567791">    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito | Kishibe Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/store.css?v=1798662490">
+    <link rel="stylesheet" href="assets/css/user-menu.css?v=1798663226">    <style>
+/* Resumen y pago - mejoras UX */
+.checkout-summary{border-radius:18px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#14101d 0%,#110d19 100%);box-shadow:0 12px 30px rgba(0,0,0,.22);padding:22px}
+.checkout-summary h2{font-size:1.2rem;margin-bottom:14px}
+.summary-divider{height:1px;background:rgba(255,255,255,.08);margin:14px 0}
+.sum-row{padding:7px 0}
+.sum-row span:first-child{color:#b8afc8}
+.sum-row.grand{margin-top:6px;padding-top:12px;border-top:1px solid rgba(217,70,239,.18)}
+.sum-row.grand span:last-child{color:#e879f9;font-size:1.18rem;font-weight:800}
+.sum-row.bs span:last-child{color:#f5f3f7;font-weight:700}
+.buyer-badge{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:14px;background:#171124;border:1px solid rgba(217,70,239,.2);margin-bottom:14px}
+.buyer-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#c026d3,#d946ef);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;box-shadow:0 0 0 4px rgba(217,70,239,.10)}
+.buyer-label{font-size:.67rem;color:#9e95b0;text-transform:uppercase;letter-spacing:.05em}
+.buyer-name{font-weight:700;color:#f5f3f7;font-size:.94rem}
+.buyer-contact{font-size:.78rem;color:#b8afc8;margin-top:2px}
+.field-label{margin-top:12px;margin-bottom:8px}
+.pay-option{transition:border-color .18s, background .18s, box-shadow .18s, transform .12s}
+.pay-option:hover{border-color:rgba(217,70,239,.35);background:rgba(255,255,255,.02)}
+.pay-option:has(input:checked){border-color:rgba(217,70,239,.75)!important;background:rgba(217,70,239,.10)!important;box-shadow:0 0 0 1px rgba(217,70,239,.22), inset 0 0 0 1px rgba(217,70,239,.08)}
+#monedaTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#monedaTabs .pay-option{justify-content:center;text-align:center;padding:14px 10px;min-height:64px}
+#monedaTabs .pay-option > div{display:flex;flex-direction:column;align-items:center;gap:2px}
+#monedaTabs .pay-option strong{font-size:.95rem}
+#cuentasPagoLista .pay-option{padding:12px 12px}
+.pay-details{background:#171124;border:1px solid rgba(217,70,239,.14);border-radius:14px;padding:14px}
+.dropzone{display:flex;align-items:center;gap:14px;padding:16px;border:1px dashed rgba(217,70,239,.35);border-radius:14px;background:#130f1d;cursor:pointer;transition:border-color .18s,background .18s, transform .12s;position:relative}
+.dropzone:hover{border-color:rgba(217,70,239,.7);background:#171124}
+.dropzone-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.dropzone-icon{width:44px;height:44px;border-radius:12px;background:rgba(217,70,239,.12);color:#d946ef;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0}
+.dropzone-title{font-weight:700;color:#f5f3f7;font-size:.88rem}
+.dropzone-sub{font-size:.75rem;color:#9e95b0;margin-top:3px;word-break:break-word}
+.copy-btn{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.02);color:#cfc2e3;border-radius:8px;padding:5px 9px;font-size:.68rem;cursor:pointer;white-space:nowrap;transition:all .15s}
+.copy-btn:hover{border-color:rgba(217,70,239,.5);color:#fff;background:rgba(217,70,239,.08)}
+.copy-btn.copied{color:#4ade80;border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.08)}
+.pay-details .copy-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.08);font-size:.82rem;align-items:flex-start}
+.pay-details .copy-row:last-child{border-bottom:none}
+#submitOrder{margin-top:16px;padding:14px 18px;font-size:.95rem;border-radius:12px}
+#submitOrder:disabled{opacity:.7;cursor:wait}
+@media (max-width:640px){#monedaTabs{grid-template-columns:1fr}}
+.comprobante-preview{margin-top:10px;padding:10px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:#171124;display:flex;align-items:center;gap:12px}
+.comprobante-preview img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid rgba(217,70,239,.2);background:#0d0a14}
+.comprobante-preview .file-meta{min-width:0}
+.comprobante-preview .file-name{font-size:.82rem;color:#f5f3f7;font-weight:600;word-break:break-word}
+.comprobante-preview .file-size{font-size:.72rem;color:#9e95b0;margin-top:3px}
+.comprobante-preview .file-remove{margin-left:auto;border:1px solid rgba(255,255,255,.14);background:transparent;color:#cfc2e3;border-radius:8px;padding:6px 10px;font-size:.72rem;cursor:pointer}
+.comprobante-preview .file-remove:hover{border-color:rgba(248,113,113,.45);color:#f87171}
+.btn-wa-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 16px;border-radius:11px;background:#25D366;color:#062012;font:800 .88rem Inter,sans-serif;text-decoration:none;border:1px solid #25D366;box-shadow:0 8px 22px rgba(37,211,102,.25);transition:.18s}
+.btn-wa-primary:hover{background:#1ebe5b;transform:translateY(-1px);color:#062012}
+</style>
+</head>
+<body>
+<header class="ks-header ks-header-unified" data-ks-header><div class="wrap"><div class="ks-header-row"><a class="ks-brand" href="index.html" aria-label="Ir al inicio de Kishibe Store"><img class="ks-brand-logo" src="assets/img/Logos/Kishibe-navidad.png?v=1798568711" alt="" aria-hidden="true"><span class="ks-brand-name">Kishibe Store</span></a><button type="button" class="ks-nav-toggle" data-ks-nav-toggle aria-controls="ks-main-nav" aria-expanded="false" aria-label="Abrir menú de navegación"><span class="ks-nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span></button><nav class="ks-nav" id="ks-main-nav" data-ks-nav aria-label="Navegación principal"><a href="index.html" class="ks-nav-link">Inicio</a><a href="index.html#catalogo" class="ks-nav-link">Catálogo</a><a href="categoria-steam.html" class="ks-nav-link">Steam</a><a href="categoria-zinli.html" class="ks-nav-link">Zinli</a></nav><div class="ks-actions"><span class="ks-rate-badge" title="Tasa: 1.150,00 Bs / USDT"><span class="ks-rate-dot" aria-hidden="true"></span><span class="ks-rate-text">Tasa: 1.150,00 Bs / USDT</span></span><a class="ks-icon-btn ks-cart-btn" href="cart.html" aria-label="Ver carrito" title="Carrito"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="ks-cart-count" id="cartCount" data-cart-count>0</span></a></div></div></div></header>
+<main class="container cart-page">
+    <div style="margin-bottom:18px;">
+        <h1 style="font-size:1.8rem;margin:0;color:#f5f3f7;">Tu carrito</h1>
+        <p class="muted-note">Revisa los productos de tu carrito. Esta es una versión demo (solo front-end).</p>
+    </div>
+
+    <div class="cart-layout">
+        <section class="panel-box">
+            <h2>Productos</h2>
+            <div id="cartGroups">
+                <div class="cart-page-empty">
+                    <div class="k">K</div>
+                    <h3 style="color:#f5f3f7;margin:0 0 8px;">Tu carrito está vacío</h3>
+                    <p>Agrega productos desde la tienda para continuar.</p>
+                    <a class="btn" href="index.html" style="margin-top:10px;display:inline-flex;">Ver catálogo</a>
+                </div>
+            </div>
+        </section>
+
+        <aside class="panel-box checkout-summary">
+            <h2>Resumen</h2>
+            <div class="sum-row"><span>Subtotal base</span><span id="sumBase">$0,00</span></div>
+            <div class="sum-row"><span>Comisión agrupada</span><span id="sumComision">$0,00</span></div>
+            <div class="sum-row" id="discountRow" style="display:none;color:#4ade80;"><span>Descuento</span><span id="sumDescuento">-$0,00</span></div>
+            <div class="sum-row grand"><span>Total USD</span><span id="sumTotalUsd">$0,00</span></div>
+            <div class="sum-row bs"><span id="sumTotalBsLabel">Total Bs (tasa)</span><span id="sumTotalBs">Bs 0,00</span></div>
+
+            <div class="summary-divider"></div>
+            <div class="muted-note" style="margin-bottom:14px;">Revisa tu pedido y envíalo por WhatsApp con el detalle de lo que solicitas.</div>
+            <a id="btnWhatsappDemo" class="btn-wa-primary" href="https://wa.me/584264519849" target="_blank" rel="noopener" style="margin-bottom:10px;">Pedir por WhatsApp</a>
+            <a class="btn btn-outline" href="index.html" style="width:100%;text-align:center;display:inline-flex;justify-content:center;">Seguir comprando</a>
+        </aside>
+    </div>
+</main>
+
+<footer class="container" style="padding-bottom:28px;color:#9e95b0;font-size:.78rem;">
+    Kishibe Store · <a href="index.html" style="color:#d946ef">Volver a la tienda</a>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script>
+    window.KISHIBE_CFG = Object.assign(window.KISHIBE_CFG||{}, {
+        baseUrl: "",
+        comPct: 10,
+        comFija: 0.5,
+        autenticado: false,
+        loginUrl: "",
+        productos: [{"id":1,"nombre":"110 Diamantes","precio":1,"stock":null,"categoria_id":1,"categoria_slug":"free-fire","categoria_nombre":"Free Fire","aplica_comision":true,"imagen":"assets/img/Frefire.jpg","descripcion":"Recarga directa Free Fire."},{"id":2,"nombre":"341 Diamantes","precio":3,"stock":null,"categoria_id":1,"categoria_slug":"free-fire","categoria_nombre":"Free Fire","aplica_comision":true,"imagen":"assets/img/Frefire.jpg","descripcion":"Recarga directa Free Fire."},{"id":3,"nombre":"572 Diamantes","precio":5,"stock":null,"categoria_id":1,"categoria_slug":"free-fire","categoria_nombre":"Free Fire","aplica_comision":true,"imagen":"assets/img/Frefire.jpg","descripcion":"Recarga directa Free Fire."},{"id":4,"nombre":"1.166 Diamantes","precio":10,"stock":null,"categoria_id":1,"categoria_slug":"free-fire","categoria_nombre":"Free Fire","aplica_comision":true,"imagen":"assets/img/Frefire.jpg","descripcion":"Recarga directa Free Fire."},{"id":5,"nombre":"2.398 Diamantes","precio":20,"stock":null,"categoria_id":1,"categoria_slug":"free-fire","categoria_nombre":"Free Fire","aplica_comision":true,"imagen":"assets/img/Frefire.jpg","descripcion":"Recarga directa Free Fire."},{"id":6,"nombre":"6.160 Diamantes","precio":50,"stock":null,"categoria_id":1,"categoria_slug":"free-fire","categoria_nombre":"Free Fire","aplica_comision":true,"imagen":"assets/img/Frefire.jpg","descripcion":"Recarga directa Free Fire."},{"id":7,"nombre":"Tarjeta Semanal","precio":2,"stock":null,"categoria_id":1,"categoria_slug":"free-fire","categoria_nombre":"Free Fire","aplica_comision":true,"imagen":"assets/img/Frefire.jpg","descripcion":"Membresía semanal Free Fire."},{"id":8,"nombre":"Tarjeta Mensual","precio":10,"stock":null,"categoria_id":1,"categoria_slug":"free-fire","categoria_nombre":"Free Fire","aplica_comision":true,"imagen":"assets/img/Frefire.jpg","descripcion":"Membresía mensual Free Fire."},{"id":19,"nombre":"80 Robux","precio":1,"stock":null,"categoria_id":3,"categoria_slug":"roblox","categoria_nombre":"Roblox","aplica_comision":true,"imagen":"assets/img/Robux Roblox.webp","descripcion":"Robux para tu cuenta Roblox."},{"id":20,"nombre":"500 Robux","precio":5,"stock":null,"categoria_id":3,"categoria_slug":"roblox","categoria_nombre":"Roblox","aplica_comision":true,"imagen":"assets/img/Robux Roblox.webp","descripcion":"Robux para tu cuenta Roblox."},{"id":21,"nombre":"1.000 Robux","precio":10,"stock":null,"categoria_id":3,"categoria_slug":"roblox","categoria_nombre":"Roblox","aplica_comision":true,"imagen":"assets/img/Robux Roblox.webp","descripcion":"Robux para tu cuenta Roblox."},{"id":22,"nombre":"2.000 Robux","precio":20,"stock":null,"categoria_id":3,"categoria_slug":"roblox","categoria_nombre":"Roblox","aplica_comision":true,"imagen":"assets/img/Robux Roblox.webp","descripcion":"Robux para tu cuenta Roblox."},{"id":23,"nombre":"5.250 Robux","precio":50,"stock":null,"categoria_id":3,"categoria_slug":"roblox","categoria_nombre":"Roblox","aplica_comision":true,"imagen":"assets/img/Robux Roblox.webp","descripcion":"Robux para tu cuenta Roblox."},{"id":9,"nombre":"1.000 Pavos","precio":9,"stock":null,"categoria_id":4,"categoria_slug":"fortnite","categoria_nombre":"Fortnite","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"V-Bucks para Fortnite."},{"id":10,"nombre":"2.800 Pavos","precio":23,"stock":null,"categoria_id":4,"categoria_slug":"fortnite","categoria_nombre":"Fortnite","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"V-Bucks para Fortnite."},{"id":11,"nombre":"5.000 Pavos","precio":37,"stock":null,"categoria_id":4,"categoria_slug":"fortnite","categoria_nombre":"Fortnite","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"V-Bucks para Fortnite."},{"id":12,"nombre":"13.500 Pavos","precio":90,"stock":null,"categoria_id":4,"categoria_slug":"fortnite","categoria_nombre":"Fortnite","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"V-Bucks para Fortnite."},{"id":13,"nombre":"Club Fortnite","precio":12,"stock":null,"categoria_id":4,"categoria_slug":"fortnite","categoria_nombre":"Fortnite","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"Suscripción Club Fortnite."},{"id":14,"nombre":"80 CP","precio":1,"stock":null,"categoria_id":5,"categoria_slug":"cod-mobile","categoria_nombre":"COD Mobile","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"COD Points para Call of Duty Mobile."},{"id":15,"nombre":"420 CP","precio":5,"stock":null,"categoria_id":5,"categoria_slug":"cod-mobile","categoria_nombre":"COD Mobile","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"COD Points para Call of Duty Mobile."},{"id":16,"nombre":"880 CP","precio":10,"stock":null,"categoria_id":5,"categoria_slug":"cod-mobile","categoria_nombre":"COD Mobile","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"COD Points para Call of Duty Mobile."},{"id":17,"nombre":"2.400 CP","precio":25,"stock":null,"categoria_id":5,"categoria_slug":"cod-mobile","categoria_nombre":"COD Mobile","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"COD Points para Call of Duty Mobile."},{"id":18,"nombre":"5.000 CP","precio":50,"stock":null,"categoria_id":5,"categoria_slug":"cod-mobile","categoria_nombre":"COD Mobile","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"COD Points para Call of Duty Mobile."},{"id":24,"nombre":"PlayStation $10","precio":10,"stock":null,"categoria_id":7,"categoria_slug":"gift-cards","categoria_nombre":"Gift Cards","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"Gift card PSN digital."},{"id":25,"nombre":"Xbox $10","precio":10,"stock":null,"categoria_id":7,"categoria_slug":"gift-cards","categoria_nombre":"Gift Cards","aplica_comision":true,"imagen":"assets/img/xbox.svg?v=1798499582","descripcion":"Gift card Xbox digital."},{"id":26,"nombre":"Netflix $15","precio":15,"stock":null,"categoria_id":8,"categoria_slug":"streaming","categoria_nombre":"Streaming","aplica_comision":true,"imagen":"assets/img/netflix.svg?v=1798499582","descripcion":"Saldo digital Netflix."},{"id":27,"nombre":"Spotify 1 mes","precio":5,"stock":null,"categoria_id":8,"categoria_slug":"streaming","categoria_nombre":"Streaming","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"Suscripción digital Spotify."},{"id":28,"nombre":"Mouse Logitech G203","precio":28,"stock":8,"categoria_id":9,"categoria_slug":"hardware","categoria_nombre":"Hardware / PC","aplica_comision":false,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"Mouse gamer RGB, 8000 DPI."},{"id":29,"nombre":"Teclado Redragon K552","precio":42,"stock":5,"categoria_id":9,"categoria_slug":"hardware","categoria_nombre":"Hardware / PC","aplica_comision":false,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"Teclado mecánico compacto."},{"id":30,"nombre":"Audífonos HyperX Cloud Stinger","precio":39,"stock":4,"categoria_id":9,"categoria_slug":"hardware","categoria_nombre":"Hardware / PC","aplica_comision":false,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"Audio gamer liviano."},{"id":33,"nombre":"SSD Kingston 480GB","precio":45,"stock":6,"categoria_id":9,"categoria_slug":"hardware","categoria_nombre":"Hardware / PC","aplica_comision":false,"imagen":"assets/img/ssd.svg?v=1798499591","descripcion":"Unidad sólida SATA."},{"id":32,"nombre":"PlayStation 4 Slim 500GB (usado)","precio":220,"stock":1,"categoria_id":10,"categoria_slug":"consolas","categoria_nombre":"Consolas","aplica_comision":false,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"Consola revisada, incluye 1 control."},{"id":31,"nombre":"Control PS4 Original (usado)","precio":35,"stock":3,"categoria_id":11,"categoria_slug":"perifericos","categoria_nombre":"Periféricos","aplica_comision":false,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"Control original en excelente estado."}],
+        page: 'cart'
+    };
+</script>
+<script src="assets/js/store.js?v=1798655975"></script>
+<script src="assets/js/usuario-menu.js?v=1798665730"></script><script>
+  (function(){
+    const body = document.getElementById('payDetailsBody');
+    if (!body) return; // UI nueva maneja el pago
+    const details = {};
+    const sync = function(){
+      const v = (document.querySelector('input[name="metodoPago"]:checked')||{}).value || '';
+      body.innerHTML = details[v] || '';
+    };
+    document.querySelectorAll('input[name="metodoPago"]').forEach(r=>r.addEventListener('change', sync));
+    sync();
+  })();
+</script>
+
+<script>
+(function(){
+  const btn = document.getElementById('btnWhatsappDemo');
+  if(!btn) return;
+  const WA = '584264519849';
+  function money(n){ return '$' + (Number(n)||0).toFixed(2).replace('.', ','); }
+  function getCart(){
+    let items = [];
+    try {
+      const raw = localStorage.getItem('kishibe_cart_v2') || localStorage.getItem('kishibe_cart') || localStorage.getItem('cart');
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(parsed)) items = parsed;
+      else if (parsed && Array.isArray(parsed.items)) items = parsed.items;
+      else if (parsed && Array.isArray(parsed.cart)) items = parsed.cart;
+    } catch(_){}
+    return items;
+  }
+  function getItemsFromDom(){
+    const out = [];
+    document.querySelectorAll('#cartGroups [data-cart-name], #cartGroups .cart-line, #cartGroups .cart-item, #cartGroups tr').forEach(row => {
+      const nombre = (row.getAttribute('data-cart-name') || (row.querySelector('.cart-name,.name,.cart-item-name,td')||{}).textContent || '').trim();
+      if(!nombre || /carrito vac|tu carrito/i.test(nombre)) return;
+      const cantTxt = (row.getAttribute('data-cart-qty') || (row.querySelector('.qty,.cantidad,.cart-qty,input[type=number]')||{}).value || (row.querySelector('.qty,.cantidad,.cart-qty')||{}).textContent || '1').trim();
+      const cant = Math.max(1, parseInt(cantTxt,10) || 1);
+      const priceTxt = (row.getAttribute('data-cart-price') || (row.querySelector('.price,.precio,.cart-price')||{}).textContent || '').replace(/[^0-9,\.]/g,'').replace(',','.');
+      const precio = Number(priceTxt) || 0;
+      out.push({nombre:nombre, cantidad:cant, precio_usd:precio});
+    });
+    return out;
+  }
+  function build(){
+    let items = getCart();
+    if(!items.length) items = getItemsFromDom();
+    const lines = [];
+    lines.push('Hola Kishibe Store, quiero hacer este pedido:');
+    lines.push('');
+    if(items.length){
+      items.forEach(it => {
+        if(!it) return;
+        const nombre = (it.nombre_item || it.nombre || it.name || it.titulo || it.producto || 'Producto');
+        const cant = Math.max(1, parseInt(it.cantidad || it.qty || it.quantity || 1, 10) || 1);
+        const precio = Number(it.precio_usd ?? it.precio ?? it.price ?? it.monto ?? it.precio_unitario_usd ?? 0) || 0;
+        const meta = (it && typeof it.meta === 'object' && it.meta) ? it.meta : {};
+        const usuarioSteam = it.usuario_steam || it.steam_usuario || meta.usuario_steam || meta.steam_usuario || '';
+        const nombreLower = String(nombre).toLowerCase();
+        const slugLower = String(it.categoria_slug || it.slug || it.categoria || meta.slug || '').toLowerCase();
+        const esZinli = slugLower.includes('zinli') || nombreLower.includes('zinli') || String(it.tipo||meta.tipo||'').toLowerCase().includes('zinli');
+        const correoZinli = it.correo_zinli || it.zinli_correo || meta.correo_zinli || meta.zinli_correo || meta.cuenta_zinli || (esZinli ? (it.cuenta_destino || it.correo || meta.cuenta_destino || meta.correo || '') : '');
+        let linea = '* ' + cant + 'x ' + nombre + ' — ' + money(precio * cant);
+        if (usuarioSteam) linea += ' (Usuario Steam: ' + usuarioSteam + ')';
+        if (correoZinli) linea += ' (Correo Zinli: ' + correoZinli + ')';
+        lines.push(linea);
+      });
+    } else {
+      lines.push('* (agrega productos al carrito antes de enviar)');
+    }
+    const total = (document.getElementById('sumTotalUsd')||{}).textContent || '';
+    const totalBs = (document.getElementById('sumTotalBs')||{}).textContent || '';
+    if(total && total.trim() !== '$0,00'){
+      lines.push('');
+      lines.push('Total: ' + total.trim() + (totalBs ? (' (' + totalBs.trim() + ')') : ''));
+    }
+    lines.push('');
+    lines.push('Quedo atento, gracias.');
+    const msg = lines.join('\n');
+    btn.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    return msg;
+  }
+  function clearCart(){
+    try {
+      localStorage.removeItem('kishibe_cart_v2');
+      localStorage.removeItem('kishibe_cart');
+      localStorage.removeItem('cart');
+    } catch(_){}
+    // Limpiar UI del carrito
+    const groups = document.getElementById('cartGroups');
+    if(groups){
+      groups.innerHTML = '<div class="cart-page-empty" style="padding:28px 10px;text-align:center;color:#b9afc8;">'
+        + '<div style="font-size:2rem;margin-bottom:8px;">🛒</div>'
+        + '<div style="color:#f5f3f7;font-weight:700;margin-bottom:6px;">Tu carrito está vacío</div>'
+        + '<div style="font-size:.82rem;">Agrega productos para ver el total.</div>'
+        + '<a class="btn btn-outline btn-sm" href="index.html" style="margin-top:12px;display:inline-flex;">Ir al catálogo</a></div>';
+    }
+    ['sumBase','sumComision','sumTotalUsd'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=',00'; });
+    const bs=document.getElementById('sumTotalBs'); if(bs) bs.textContent='Bs 0,00';
+    document.querySelectorAll('[data-cart-count], #cartCount').forEach(el => { el.textContent='0'; });
+  }
+
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+    const msg = build();
+    const url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    clearCart();
+    window.location.href = url;
+  });
+  build();
+  window.addEventListener('storage', build);
+  setInterval(build, 1500);
+})();
+</script></body>t></body>
+</html>
+
+
+
+
+
+
+
+

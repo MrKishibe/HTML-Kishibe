@@ -1,0 +1,85 @@
+/* Menú de usuario en cabeceras (Kishibe Store — oscuro / neón) */
+.ks-ud{position:relative;display:inline-flex;align-items:center;z-index:120}
+.ks-ud-toggle{
+  display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:999px;
+  background:rgba(23,17,36,.92);border:1px solid rgba(217,70,239,.32);color:#f5f3f7;
+  font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer;
+  transition:border-color .15s,box-shadow .15s,background .15s;max-width:230px;
+}
+.ks-ud-toggle:hover,.ks-ud.is-open .ks-ud-toggle{
+  border-color:rgba(217,70,239,.75);background:#1e1630;
+  box-shadow:0 0 0 3px rgba(217,70,239,.12),0 0 18px rgba(217,70,239,.18);
+}
+.ks-ud-toggle-solo-avatar{padding:3px}
+.ks-ud-avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#24193b;border:1px solid rgba(255,255,255,.12);display:block}
+.ks-ud-nombre{max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f5f3f7}
+.ks-ud-chevron{color:#c084c9;flex-shrink:0;transition:transform .15s}
+.ks-ud.is-open .ks-ud-chevron{transform:rotate(180deg)}
+
+.ks-ud-menu{
+  position:absolute;top:calc(100% + 10px);right:0;min-width:238px;width:max-content;max-width:300px;
+  background:linear-gradient(180deg,#171126 0%,#120d1d 100%);
+  border:1px solid rgba(217,70,239,.38);border-radius:14px;padding:7px;
+  box-shadow:0 22px 48px rgba(0,0,0,.6),0 0 26px rgba(217,70,239,.14);
+  z-index:999;backdrop-filter:blur(14px);
+}
+.ks-ud-menu[hidden]{display:none !important}
+.ks-ud-head{display:flex;align-items:center;gap:11px;padding:9px 10px}
+.ks-ud-head-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#24193b;border:2px solid rgba(217,70,239,.5);flex-shrink:0}
+.ks-ud-head-info{min-width:0}
+.ks-ud-head-nombre{display:block;color:#fff;font-size:.88rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.ks-ud-head-rol{display:inline-block;margin-top:3px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#e879f9;background:rgba(217,70,239,.13);border:1px solid rgba(217,70,239,.3);border-radius:999px;padding:1px 8px}
+.ks-ud-sep{height:1px;background:rgba(217,70,239,.14);margin:5px 4px}
+.ks-ud-item{
+  display:flex;align-items:center;gap:10px;width:100%;padding:10px 11px;border-radius:9px;
+  color:#e9e2f5;font-size:.85rem;font-weight:600;text-decoration:none;background:none;border:0;
+  font-family:inherit;cursor:pointer;text-align:left;transition:background .14s,color .14s;box-sizing:border-box;
+}
+.ks-ud-item svg{flex-shrink:0;color:#c084c9}
+.ks-ud-item:hover,.ks-ud-item:focus-visible{background:rgba(217,70,239,.14);color:#fff;outline:none}
+.ks-ud-item-danger{color:#fda4af}
+.ks-ud-item-danger svg{color:#fb7185}
+.ks-ud-item-danger:hover,.ks-ud-item-danger:focus-visible{background:rgba(244,63,94,.14);color:#fecdd3}
+.ks-ud-logout-form{margin:0;padding:0;display:block}
+
+.ks-ud-guest{display:inline-flex;align-items:center}
+.ks-ud-login{
+  width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  background:#1b152b;border:1px solid rgba(255,255,255,.12);color:#d8d2e3;text-decoration:none;
+  transition:border-color .15s,color .15s,box-shadow .15s,background .15s;
+}
+.ks-ud-login:hover{border-color:rgba(217,70,239,.65);color:#e879f9;background:rgba(217,70,239,.12);box-shadow:0 0 14px rgba(217,70,239,.2)}
+
+@media (max-width:640px){
+  .ks-ud-nombre{display:none}
+  .ks-ud-chevron{display:none}
+  .ks-ud-toggle{padding:3px}
+}
+
+/* Cajas de subida / previsualización de avatar (perfiles staff y galería) */
+.ks-avatar-upload-box{display:flex;align-items:flex-start;gap:22px;padding:18px;border-radius:14px;background:rgba(23,17,36,.72);border:1px solid rgba(217,70,239,.2);flex-wrap:wrap}
+.ks-avatar-upload-preview{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#24193b;border:3px solid rgba(217,70,239,.5);box-shadow:0 0 22px rgba(217,70,239,.18);flex-shrink:0;display:block}
+.ks-avatar-upload-body{flex:1;min-width:220px}
+.ks-avatar-upload-body input[type="file"]{padding:9px 12px;background:#110c1b;border:1px dashed rgba(217,70,239,.4);border-radius:10px;color:#e9e2f5;width:100%;font-size:.82rem;box-sizing:border-box}
+.ks-avatar-upload-body input[type="file"]::file-selector-button{margin-right:12px;padding:7px 14px;border-radius:8px;border:1px solid rgba(217,70,239,.45);background:rgba(217,70,239,.16);color:#f5d0fe;font-weight:700;cursor:pointer}
+.ks-avatar-upload-body input[type="file"]::file-selector-button:hover{background:rgba(217,70,239,.3)}
+.ks-avatar-upload-body code{font-size:.76rem;color:#e879f9;word-break:break-all}
+.ks-avatar-upload-body .hint{display:block;margin-top:5px;font-size:.75rem;color:#a99fbd;line-height:1.4}
+
+/* Modal confirmación cerrar sesión */
+.ks-modal-open{overflow:hidden}
+.ks-logout-modal{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:20px}
+.ks-logout-modal.is-open{display:flex}
+.ks-logout-modal-backdrop{position:absolute;inset:0;background:rgba(7,5,12,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.ks-logout-modal-card{position:relative;width:min(100%,420px);background:linear-gradient(180deg,#1a1328 0%,#120d1d 100%);border:1px solid rgba(217,70,239,.32);border-radius:20px;padding:28px 24px 22px;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 30px rgba(217,70,239,.12);text-align:center;animation:ksLogoutPop .16s ease-out}
+@keyframes ksLogoutPop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.ks-logout-modal-icon{width:58px;height:58px;margin:0 auto 14px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.28);color:#fb7185}
+.ks-logout-modal-card h3{margin:0 0 8px;color:#fff;font-size:1.28rem;font-family:'Plus Jakarta Sans',sans-serif}
+.ks-logout-modal-card p{margin:0;color:#cfc6dc;font-size:.9rem;line-height:1.55}
+.ks-logout-modal-actions{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.ks-logout-btn{min-width:140px;padding:12px 16px;border-radius:11px;border:1px solid transparent;font:700 .86rem Inter,sans-serif;cursor:pointer;transition:.15s}
+.ks-logout-btn-cancel{background:#1d172a;color:#e9e2f5;border-color:rgba(255,255,255,.12)}
+.ks-logout-btn-cancel:hover{background:#261e36;border-color:rgba(255,255,255,.22)}
+.ks-logout-btn-confirm{background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;box-shadow:0 8px 20px rgba(225,29,72,.24)}
+.ks-logout-btn-confirm:hover{filter:brightness(1.08);transform:translateY(-1px)}
+@media (max-width:480px){.ks-logout-modal-actions{flex-direction:column}.ks-logout-btn{width:100%}}

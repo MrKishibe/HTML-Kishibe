@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" type="image/png" href="assets/img/Logos/solo-K.png?v=1798567791">
+    <link rel="apple-touch-icon" href="assets/img/Logos/solo-K.png?v=1798567791">  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steam | Kishibe Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/store.css?v=1798662490">
+  <link rel="stylesheet" href="assets/css/user-menu.css?v=1798663226"></head>
+<body>
+<header class="ks-header ks-header-unified" data-ks-header><div class="wrap"><div class="ks-header-row"><a class="ks-brand" href="index.html" aria-label="Ir al inicio de Kishibe Store"><img class="ks-brand-logo" src="assets/img/Logos/Kishibe-navidad.png?v=1798568711" alt="" aria-hidden="true"><span class="ks-brand-name">Kishibe Store</span></a><button type="button" class="ks-nav-toggle" data-ks-nav-toggle aria-controls="ks-main-nav" aria-expanded="false" aria-label="Abrir menú de navegación"><span class="ks-nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span></button><nav class="ks-nav" id="ks-main-nav" data-ks-nav aria-label="Navegación principal"><a href="index.html" class="ks-nav-link">Inicio</a><a href="index.html#catalogo" class="ks-nav-link">Catálogo</a><a href="categoria-steam.html" class="ks-nav-link is-active" aria-current="page">Steam</a><a href="categoria-zinli.html" class="ks-nav-link">Zinli</a></nav><div class="ks-actions"><span class="ks-rate-badge" title="Tasa: 1.150,00 Bs / USDT"><span class="ks-rate-dot" aria-hidden="true"></span><span class="ks-rate-text">Tasa: 1.150,00 Bs / USDT</span></span><button type="button" class="ks-icon-btn" data-ks-search-toggle aria-controls="ks-nav-search" aria-expanded="false" aria-label="Abrir búsqueda" title="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button><a class="ks-icon-btn ks-cart-btn" href="cart.html" aria-label="Ver carrito" title="Carrito"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="ks-cart-count" id="cartCount" data-cart-count>0</span></a></div></div><div class="ks-search-bar" id="ks-nav-search" data-ks-search-bar hidden><form action="/categoria.php" method="get" class="ks-search-form" role="search"><label class="sr-only" for="ks-nav-q">Buscar productos</label><input id="ks-nav-q" class="input ks-search-input" type="search" name="q" value="" placeholder="Buscar producto, juego o recarga..." autocomplete="off"><button type="submit" class="ks-search-submit" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button></form></div></div></header>
+<main class="wrap page-pad">
+  <div class="breadcrumbs"><a href="index.html">Catálogo</a> <span>/</span> <strong>Steam</strong></div>
+
+  <section class="section-box section-box-hero" style="--svc-accent:#60a5fa;">
+    <div class="section-head section-head-split">
+      <div>
+        <div class="eyebrow" style="color:var(--svc-accent);">Recarga digital personalizada</div>
+        <h1 class="page-title">STEAM · SALDO Y JUEGOS</h1>
+      </div>
+      <p class="head-desc">Recarga saldo en múltiplos de $5 o pide tus juegos personalizados. La comisión se cobra una sola vez por usuario Steam.</p>
+    </div>
+
+          <div class="svc-tabs" role="tablist" aria-label="Opciones de Steam">
+        <button type="button" role="tab" class="svc-tab active" data-steam-tab="saldo" aria-selected="true" aria-controls="panelSaldoSteam" onclick="Kishibe.cambiarPestanaSteam('saldo')">
+          <span class="svc-tab-ico">💵</span> Saldo Steam
+        </button>
+        <button type="button" role="tab" class="svc-tab" data-steam-tab="juegos" aria-selected="false" aria-controls="panelJuegosSteam" onclick="Kishibe.cambiarPestanaSteam('juegos')">
+          <span class="svc-tab-ico">🎮</span> Juegos de Steam personalizados
+        </button>
+      </div>
+
+      <!-- Panel 1: Saldo Steam -->
+      <div id="panelSaldoSteam" class="svc-panel active" role="tabpanel">
+        <div class="svc-layout">
+          <div class="svc-form">
+            <div class="svc-form-head">
+              <img src="assets/img/Steam logo.webp?v=1798499582" alt="" class="svc-head-icon">
+              <div>
+                <h2>Saldo Steam personalizado</h2>
+                <p>Recarga en múltiplos exactos de $5 (mínimo $5, máximo $1.000).</p>
+              </div>
+            </div>
+
+            <label class="field-label">Montos rápidos</label>
+            <div class="quick-amts" id="steamQuickAmts">
+                              <button type="button" class="quick-amt" data-monto="5" onclick="Kishibe.seleccionarMontoRapido('steam', 5)">$5</button>
+                              <button type="button" class="quick-amt" data-monto="10" onclick="Kishibe.seleccionarMontoRapido('steam', 10)">$10</button>
+                              <button type="button" class="quick-amt" data-monto="15" onclick="Kishibe.seleccionarMontoRapido('steam', 15)">$15</button>
+                              <button type="button" class="quick-amt" data-monto="20" onclick="Kishibe.seleccionarMontoRapido('steam', 20)">$20</button>
+                              <button type="button" class="quick-amt" data-monto="50" onclick="Kishibe.seleccionarMontoRapido('steam', 50)">$50</button>
+                              <button type="button" class="quick-amt" data-monto="100" onclick="Kishibe.seleccionarMontoRapido('steam', 100)">$100</button>
+                          </div>
+
+            <label class="field-label" for="steamSaldoMonto" style="margin-top:16px;">Monto personalizado (USD)</label>
+            <input id="steamSaldoMonto" class="input svc-input-lg" type="text" inputmode="decimal" placeholder="Ej: 15,00" autocomplete="off" aria-describedby="steamSaldoHint">
+            <div id="steamSaldoHint" class="svc-hint">Múltiplos de 5 · formato con coma decimal (ej: 25,00).</div>
+            <div id="steamSaldoMsg" class="svc-msg" style="display:none;"></div>
+
+            <div class="svc-fields-grid">
+              <div>
+                <label class="field-label" for="steamUsuario">Nombre de usuario de Steam <span class="req">*</span></label>
+                <input id="steamUsuario" class="input" type="text" maxlength="120" placeholder="Tu usuario de Steam" autocomplete="off" required>
+              </div>
+              <div>
+                <label class="field-label" for="steamAgregado">¿Me tienes agregado? <span class="req">*</span></label>
+                <select id="steamAgregado" class="input" required>
+                  <option value="">Selecciona...</option>
+                  <option value="si">Sí, Kishibe ya me tiene agregado</option>
+                  <option value="no">No, aún no me tienen agregado</option>
+                </select>
+              </div>
+            </div>
+            <div class="muted-note" style="margin-top:10px;">No solicitamos código de amigo. Usamos tu usuario Steam para enviarte el saldo de forma segura.</div>
+          </div>
+
+          <aside class="svc-summary" aria-live="polite">
+            <div class="svc-summary-title">Resumen en tiempo real</div>
+            <div class="svc-sum-row"><span>Monto base</span><strong id="steamSaldoBase">$0,00</strong></div>
+            <div class="svc-sum-row"><span>Comisión (10% + $0,50)</span><strong id="steamSaldoComision">$0,00</strong></div>
+            <div class="svc-sum-row total"><span>Total USD</span><strong id="steamSaldoTotalUsd">$0,00</strong></div>
+            <div class="svc-sum-row bs"><span>Total en Bs (tasa 1.150,00)</span><strong id="steamSaldoTotalBs">Bs 0,00</strong></div>
+
+            <div class="svc-group-box">
+              <div class="svc-group-title">Grupo con este usuario Steam</div>
+              <div class="svc-sum-mini"><span>Ya en carrito</span><span id="steamSaldoGrupoCarrito">$0,00</span></div>
+              <div class="svc-sum-mini"><span>Subtotal combinado</span><span id="steamSaldoGrupoCombinado">$0,00</span></div>
+              <div class="svc-sum-mini"><span>Comisión total del grupo</span><span id="steamSaldoGrupoComisionTotal">$0,00</span></div>
+            </div>
+
+            <p id="steamSaldoNota" class="svc-note"></p>
+            <button type="button" class="btn-svc-primary" onclick="Kishibe.addSteamPersonalizado()">Agregar al carrito</button>
+            <a href="cart.html" class="svc-cart-link">Ir al carrito y finalizar compra →</a>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Panel 2: Juegos de Steam personalizados -->
+      <div id="panelJuegosSteam" class="svc-panel" role="tabpanel" style="display:none;">
+        <div class="svc-layout">
+          <div class="svc-form">
+            <div class="svc-form-head">
+              <img src="assets/img/Steam logo.webp?v=1798499582" alt="" class="svc-head-icon">
+              <div>
+                <h2>Juegos de Steam personalizados</h2>
+                <p>Escribe el nombre y el precio de cada juego. Máximo 10 juegos por pedido.</p>
+              </div>
+            </div>
+
+            <div class="svc-user-box">
+              <div class="svc-fields-grid">
+                <div>
+                  <label class="field-label" for="juegosSteamUsuario">Usuario de Steam (para toda la selección) <span class="req">*</span></label>
+                  <input id="juegosSteamUsuario" class="input" type="text" maxlength="120" placeholder="Ej: GamerProVE" autocomplete="off" required>
+                </div>
+                <div>
+                  <label class="field-label" for="juegosSteamAgregado">Ya tiene agregado a Kishibe Store <span class="req">*</span></label>
+                  <select id="juegosSteamAgregado" class="input" required>
+                    <option value="">Selecciona...</option>
+                    <option value="si">Sí, ya tiene agregado a Kishibe Store</option>
+                    <option value="no">No, todavía no lo tiene agregado</option>
+                  </select>
+                </div>
+              </div>
+              <div class="muted-note" style="margin-top:8px;">Estos datos se aplican una sola vez a todos los juegos de esta lista. Si los juegos son para otra persona, agrégalos en una selección aparte.</div>
+            </div>
+
+            <div class="games-list-bar">
+              <strong style="color:#e9e4f2;font-size:.88rem;">Lista de juegos</strong>
+              <span class="counter-pill" id="cntJuegos">Juegos: 0 / 10</span>
+            </div>
+
+            <div id="gameRows"></div>
+
+            <div class="games-actions" style="align-items:center;justify-content:space-between;">
+              <button type="button" id="btnAgregarJuego" data-btn-add-game class="btn-ghost btn-add-game" onclick="Kishibe.agregarFilaJuego()">+ Agregar otro juego</button>
+              <span class="muted-note" id="juegosLimitNote"></span>
+            </div>
+
+            <div id="juegosSteamHint" class="svc-hint"></div>
+            <div id="juegosSteamMsg" class="svc-msg" style="display:none;"></div>
+          </div>
+
+          <aside class="svc-summary" aria-live="polite">
+            <div class="svc-summary-title">Resumen de juegos en vivo</div>
+            <div class="svc-sum-row"><span>Subtotal juegos</span><strong id="juegosSteamBase">$0,00</strong></div>
+            <div class="svc-sum-row"><span>Comisión de esta selección</span><strong id="juegosSteamComision">$0,00</strong></div>
+            <div class="svc-sum-row total"><span>Total USD</span><strong id="juegosSteamTotalUsd">$0,00</strong></div>
+            <div class="svc-sum-row bs"><span>Total en Bs (tasa 1.150,00)</span><strong id="juegosSteamTotalBs">Bs 0,00</strong></div>
+
+            <div class="svc-group-box">
+              <div class="svc-group-title">Grupo con este usuario Steam</div>
+              <div class="svc-sum-mini"><span>Ya en carrito</span><span id="juegosSteamGrupoCarrito">$0,00</span></div>
+              <div class="svc-sum-mini"><span>Subtotal combinado</span><span id="juegosSteamGrupoCombinado">$0,00</span></div>
+              <div class="svc-sum-mini"><span>Comisión total del grupo</span><span id="juegosSteamGrupoComisionTotal">$0,00</span></div>
+            </div>
+
+            <p id="juegosSteamNota" class="svc-note"></p>
+            <button type="button" class="btn-svc-primary" onclick="Kishibe.cargarJuegosSteam()">Agregar al carrito</button>
+            <a href="cart.html" class="svc-cart-link">Ir al carrito y finalizar compra →</a>
+          </aside>
+        </div>
+      </div>
+
+      
+    
+    <div class="section-actions">
+      <a class="pill-cta" href="index.html">← Volver al catálogo</a>
+      <a class="btn-main" href="cart.html">Ir al carrito →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="ks-footer">
+  <div class="wrap footer-row">
+    <div class="footer-brand"><img class="footer-logo" src="assets/img/Logos/Kishibe-navidad.png?v=1798568711" alt="" aria-hidden="true"> © 2026 Kishibe Store · WhatsApp +584264519849</div>
+    <div><a href="index.html">Catálogo</a> · <a href="cart.html" style="color:#d946ef;">Carrito</a></div>
+  </div>
+</footer>
+
+<!-- Modal cantidad / agregar (reusado por store.js) -->
+<div class="add-modal" id="addModal" aria-hidden="true">
+  <div class="add-card" role="dialog" aria-modal="true" aria-label="Agregar producto">
+    <div class="add-head">
+      <img id="addImg" src="" alt="">
+      <div style="min-width:0;">
+        <div class="cat" id="addCat"></div>
+        <h3 id="addName"></h3>
+        <div class="price"><span id="addPrice"></span> <small id="addPriceBs"></small></div>
+      </div>
+    </div>
+    <div class="add-body">
+      <div id="addDesc" class="muted-note" style="margin-top:0;margin-bottom:10px;"></div>
+      <div id="addStockNote" class="muted-note" style="margin-top:0;margin-bottom:10px;"></div>
+      <div id="addCuentaWrap">
+        <label class="field-label" for="addCuenta">Cuenta / ID destino (para agrupar comisión)</label>
+        <input id="addCuenta" class="input" type="text" maxlength="120" placeholder="Ej: usuario / ID / correo destino">
+        <div class="muted-note">Misma categoría + misma cuenta = una sola comisión. Cuentas distintas = comisión separada.</div>
+      </div>
+      <div id="addSteamWrap" style="display:none;margin-top:10px;">
+        <label class="field-label" for="modalSteamUsuario">Nombre de usuario de Steam (obligatorio)</label>
+        <input id="modalSteamUsuario" class="input" type="text" maxlength="120" placeholder="Tu usuario de Steam">
+        <label class="field-label" for="modalSteamAgregado" style="margin-top:10px;">¿Kishibe te tiene agregado en Steam? (obligatorio)</label>
+        <select id="modalSteamAgregado" class="input">
+          <option value="">Selecciona...</option>
+          <option value="si">Sí</option>
+          <option value="no">No</option>
+        </select>
+      </div>
+      <div style="margin-top:14px;">
+        <label class="field-label">Cantidad</label>
+        <div class="qty-row">
+          <button type="button" class="qty-btn" id="qtyMinus">-</button>
+          <span class="qty-num" id="qtyNum">1</span>
+          <button type="button" class="qty-btn" id="qtyPlus">+</button>
+        </div>
+      </div>
+      <div class="add-total"><span>Subtotal base</span><strong id="addTotal">$0,00</strong></div>
+      <div class="muted-note" id="addCommissionNote"></div>
+      <div class="add-actions">
+        <button type="button" class="btn-ghost" id="addCancel">Cancelar</button>
+        <button type="button" class="btn-main" id="addConfirm">Agregar al carrito</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="wa-float" id="waFloat" aria-label="Abrir WhatsApp" title="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0012.02 0C5.4 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0012.01 24C18.63 24 24 18.63 24 12c0-3.2-1.25-6.21-3.48-8.52zM12.01 21.8c-1.86 0-3.68-.5-5.27-1.44l-.38-.23-3.65.95.97-3.56-.25-.37A9.75 9.75 0 012.22 12c0-5.4 4.39-9.8 9.8-9.8 2.62 0 5.08 1.02 6.93 2.87A9.74 9.74 0 0121.8 12c0 5.41-4.39 9.8-9.79 9.8zm5.37-7.34c-.29-.15-1.73-.86-2-.96-.27-.1-.46-.15-.66.15-.2.29-.76.96-.93 1.16-.17.2-.34.22-.63.07-.29-.15-1.24-.46-2.36-1.45-.87-.78-1.46-1.74-1.63-2.03-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.08-.15-.66-1.59-.91-2.18-.24-.58-.49-.5-.66-.5h-.57c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.08 1.73-.71 1.98-1.39.24-.68.24-1.26.17-1.39-.07-.12-.27-.2-.56-.35z"/></svg>
+</button>
+<button class="top-float" id="topFloat" aria-label="Volver arriba" title="Volver arriba">↑</button>
+<div class="wa-modal" id="waModal" aria-hidden="true">
+  <div class="wa-card" role="dialog" aria-modal="true" aria-label="WhatsApp">
+    <div class="wa-head"><div class="ico">💬</div><div><strong>Kishibe Store</strong><span>En línea · Respuesta rápida</span></div></div>
+    <div class="wa-body">
+      <div class="muted-note" style="margin-bottom:10px;">Elige una opción rápida o escribe tu mensaje.</div>
+      <div class="wa-quick">
+        <button type="button" data-wa="Hola, quiero consultar un juego de Steam.">Consultar juego de Steam</button>
+        <button type="button" data-wa="Hola, quiero verificar un pago que realicé.">Verificar pago</button>
+        <button type="button" data-wa="Hola, necesito soporte general.">Soporte general</button>
+      </div>
+      <textarea id="waText" placeholder="Escribe tu mensaje...">Hola, vengo de la web de Kishibe Store y necesito ayuda.</textarea>
+      <div class="wa-actions"><button type="button" class="btn-ghost" id="waClose">Cerrar</button><a class="btn-main" id="waSend" href="#" target="_blank" rel="noopener">Abrir chat en WhatsApp</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script>
+  window.KISHIBE_CFG = Object.assign(window.KISHIBE_CFG || {}, {
+    baseUrl: "",
+    comPct: 10,
+    comFija: 0.5,
+    whatsapp: "584264519849",
+    autenticado: false,
+    loginUrl: "",
+    productos: [{"id":1,"nombre":"110 Diamantes","precio":1,"stock":null,"categoria_id":1,"categoria_slug":"free-fire","categoria_nombre":"Free Fire","aplica_comision":true,"imagen":"assets/img/Frefire.jpg","descripcion":"Recarga directa Free Fire."},{"id":2,"nombre":"341 Diamantes","precio":3,"stock":null,"categoria_id":1,"categoria_slug":"free-fire","categoria_nombre":"Free Fire","aplica_comision":true,"imagen":"assets/img/Frefire.jpg","descripcion":"Recarga directa Free Fire."},{"id":3,"nombre":"572 Diamantes","precio":5,"stock":null,"categoria_id":1,"categoria_slug":"free-fire","categoria_nombre":"Free Fire","aplica_comision":true,"imagen":"assets/img/Frefire.jpg","descripcion":"Recarga directa Free Fire."},{"id":4,"nombre":"1.166 Diamantes","precio":10,"stock":null,"categoria_id":1,"categoria_slug":"free-fire","categoria_nombre":"Free Fire","aplica_comision":true,"imagen":"assets/img/Frefire.jpg","descripcion":"Recarga directa Free Fire."},{"id":5,"nombre":"2.398 Diamantes","precio":20,"stock":null,"categoria_id":1,"categoria_slug":"free-fire","categoria_nombre":"Free Fire","aplica_comision":true,"imagen":"assets/img/Frefire.jpg","descripcion":"Recarga directa Free Fire."},{"id":6,"nombre":"6.160 Diamantes","precio":50,"stock":null,"categoria_id":1,"categoria_slug":"free-fire","categoria_nombre":"Free Fire","aplica_comision":true,"imagen":"assets/img/Frefire.jpg","descripcion":"Recarga directa Free Fire."},{"id":7,"nombre":"Tarjeta Semanal","precio":2,"stock":null,"categoria_id":1,"categoria_slug":"free-fire","categoria_nombre":"Free Fire","aplica_comision":true,"imagen":"assets/img/Frefire.jpg","descripcion":"Membresía semanal Free Fire."},{"id":8,"nombre":"Tarjeta Mensual","precio":10,"stock":null,"categoria_id":1,"categoria_slug":"free-fire","categoria_nombre":"Free Fire","aplica_comision":true,"imagen":"assets/img/Frefire.jpg","descripcion":"Membresía mensual Free Fire."},{"id":19,"nombre":"80 Robux","precio":1,"stock":null,"categoria_id":3,"categoria_slug":"roblox","categoria_nombre":"Roblox","aplica_comision":true,"imagen":"assets/img/Robux Roblox.webp","descripcion":"Robux para tu cuenta Roblox."},{"id":20,"nombre":"500 Robux","precio":5,"stock":null,"categoria_id":3,"categoria_slug":"roblox","categoria_nombre":"Roblox","aplica_comision":true,"imagen":"assets/img/Robux Roblox.webp","descripcion":"Robux para tu cuenta Roblox."},{"id":21,"nombre":"1.000 Robux","precio":10,"stock":null,"categoria_id":3,"categoria_slug":"roblox","categoria_nombre":"Roblox","aplica_comision":true,"imagen":"assets/img/Robux Roblox.webp","descripcion":"Robux para tu cuenta Roblox."},{"id":22,"nombre":"2.000 Robux","precio":20,"stock":null,"categoria_id":3,"categoria_slug":"roblox","categoria_nombre":"Roblox","aplica_comision":true,"imagen":"assets/img/Robux Roblox.webp","descripcion":"Robux para tu cuenta Roblox."},{"id":23,"nombre":"5.250 Robux","precio":50,"stock":null,"categoria_id":3,"categoria_slug":"roblox","categoria_nombre":"Roblox","aplica_comision":true,"imagen":"assets/img/Robux Roblox.webp","descripcion":"Robux para tu cuenta Roblox."},{"id":9,"nombre":"1.000 Pavos","precio":9,"stock":null,"categoria_id":4,"categoria_slug":"fortnite","categoria_nombre":"Fortnite","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"V-Bucks para Fortnite."},{"id":10,"nombre":"2.800 Pavos","precio":23,"stock":null,"categoria_id":4,"categoria_slug":"fortnite","categoria_nombre":"Fortnite","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"V-Bucks para Fortnite."},{"id":11,"nombre":"5.000 Pavos","precio":37,"stock":null,"categoria_id":4,"categoria_slug":"fortnite","categoria_nombre":"Fortnite","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"V-Bucks para Fortnite."},{"id":12,"nombre":"13.500 Pavos","precio":90,"stock":null,"categoria_id":4,"categoria_slug":"fortnite","categoria_nombre":"Fortnite","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"V-Bucks para Fortnite."},{"id":13,"nombre":"Club Fortnite","precio":12,"stock":null,"categoria_id":4,"categoria_slug":"fortnite","categoria_nombre":"Fortnite","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"Suscripción Club Fortnite."},{"id":14,"nombre":"80 CP","precio":1,"stock":null,"categoria_id":5,"categoria_slug":"cod-mobile","categoria_nombre":"COD Mobile","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"COD Points para Call of Duty Mobile."},{"id":15,"nombre":"420 CP","precio":5,"stock":null,"categoria_id":5,"categoria_slug":"cod-mobile","categoria_nombre":"COD Mobile","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"COD Points para Call of Duty Mobile."},{"id":16,"nombre":"880 CP","precio":10,"stock":null,"categoria_id":5,"categoria_slug":"cod-mobile","categoria_nombre":"COD Mobile","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"COD Points para Call of Duty Mobile."},{"id":17,"nombre":"2.400 CP","precio":25,"stock":null,"categoria_id":5,"categoria_slug":"cod-mobile","categoria_nombre":"COD Mobile","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"COD Points para Call of Duty Mobile."},{"id":18,"nombre":"5.000 CP","precio":50,"stock":null,"categoria_id":5,"categoria_slug":"cod-mobile","categoria_nombre":"COD Mobile","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"COD Points para Call of Duty Mobile."},{"id":24,"nombre":"PlayStation $10","precio":10,"stock":null,"categoria_id":7,"categoria_slug":"gift-cards","categoria_nombre":"Gift Cards","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"Gift card PSN digital."},{"id":25,"nombre":"Xbox $10","precio":10,"stock":null,"categoria_id":7,"categoria_slug":"gift-cards","categoria_nombre":"Gift Cards","aplica_comision":true,"imagen":"assets/img/xbox.svg?v=1798499582","descripcion":"Gift card Xbox digital."},{"id":26,"nombre":"Netflix $15","precio":15,"stock":null,"categoria_id":8,"categoria_slug":"streaming","categoria_nombre":"Streaming","aplica_comision":true,"imagen":"assets/img/netflix.svg?v=1798499582","descripcion":"Saldo digital Netflix."},{"id":27,"nombre":"Spotify 1 mes","precio":5,"stock":null,"categoria_id":8,"categoria_slug":"streaming","categoria_nombre":"Streaming","aplica_comision":true,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"Suscripción digital Spotify."},{"id":28,"nombre":"Mouse Logitech G203","precio":28,"stock":8,"categoria_id":9,"categoria_slug":"hardware","categoria_nombre":"Hardware / PC","aplica_comision":false,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"Mouse gamer RGB, 8000 DPI."},{"id":29,"nombre":"Teclado Redragon K552","precio":42,"stock":5,"categoria_id":9,"categoria_slug":"hardware","categoria_nombre":"Hardware / PC","aplica_comision":false,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"Teclado mecánico compacto."},{"id":30,"nombre":"Audífonos HyperX Cloud Stinger","precio":39,"stock":4,"categoria_id":9,"categoria_slug":"hardware","categoria_nombre":"Hardware / PC","aplica_comision":false,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"Audio gamer liviano."},{"id":33,"nombre":"SSD Kingston 480GB","precio":45,"stock":6,"categoria_id":9,"categoria_slug":"hardware","categoria_nombre":"Hardware / PC","aplica_comision":false,"imagen":"assets/img/ssd.svg?v=1798499591","descripcion":"Unidad sólida SATA."},{"id":32,"nombre":"PlayStation 4 Slim 500GB (usado)","precio":220,"stock":1,"categoria_id":10,"categoria_slug":"consolas","categoria_nombre":"Consolas","aplica_comision":false,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"Consola revisada, incluye 1 control."},{"id":31,"nombre":"Control PS4 Original (usado)","precio":35,"stock":3,"categoria_id":11,"categoria_slug":"perifericos","categoria_nombre":"Periféricos","aplica_comision":false,"imagen":"assets/img/default.svg?v=1798499662","descripcion":"Control original en excelente estado."}]  };
+</script>
+<script src="assets/js/store.js?v=1798655975"></script>
+<script src="assets/js/usuario-menu.js?v=1798665730"></script><script>
+  (function(){
+    const modal=document.getElementById('waModal');
+    const text=document.getElementById('waText');
+    const send=document.getElementById('waSend');
+    const num="584264519849";
+    function open(){ modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); sync(); }
+    function close(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
+    function sync(){ send.href='https://wa.me/'+num+'?text='+encodeURIComponent(text.value||'Hola'); }
+    document.getElementById('waFloat').addEventListener('click',open);
+    document.getElementById('waClose').addEventListener('click',close);
+    modal.addEventListener('click',e=>{ if(e.target===modal) close(); });
+    text.addEventListener('input',sync);
+    document.querySelectorAll('[data-wa]').forEach(b=>b.addEventListener('click',()=>{ text.value=b.dataset.wa; sync(); }));
+    sync();
+    const top=document.getElementById('topFloat');
+    window.addEventListener('scroll',()=>{ top.classList.toggle('show', window.scrollY>500); });
+    top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  })();
+</script>
+</body>
+</html>
+
